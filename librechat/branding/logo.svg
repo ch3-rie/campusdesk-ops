@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- CampusDesk logo: a help-desk chat bubble wearing a graduation cap -->
+  <circle cx="32" cy="32" r="31" fill="#0f766e"/>
+  <!-- chat bubble -->
+  <path d="M19 27h26a5 5 0 0 1 5 5v11a5 5 0 0 1-5 5H31l-8 6v-6h-4a5 5 0 0 1-5-5V32a5 5 0 0 1 5-5z" fill="#ffffff"/>
+  <!-- typing dots -->
+  <circle cx="24" cy="37.5" r="2.6" fill="#0f766e"/>
+  <circle cx="32" cy="37.5" r="2.6" fill="#0f766e"/>
+  <circle cx="40" cy="37.5" r="2.6" fill="#0f766e"/>
+  <!-- graduation cap -->
+  <path d="M23 20v4.5c0 2.2 4 4 9 4s9-1.8 9-4V20z" fill="#f59e0b"/>
+  <path d="M32 9 53 17 32 25 11 17z" fill="#fbbf24"/>
+  <path d="M47 18.5v8" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="47" cy="27.5" r="1.8" fill="#fbbf24"/>
+</svg>

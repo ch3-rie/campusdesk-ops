@@ -1865,6 +1865,7 @@ modelSpecs:
     - name: "campusdesk-v1"
       label: "CampusDesk Assistant"
       default: true
+      iconURL: "/assets/logo.svg"
       description: "Northvale College IT help desk (fictional)"
       preset:
         endpoint: "google"
