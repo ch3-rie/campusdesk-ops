@@ -1,1 +1,11 @@
-{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":"cloudwatch:PutMetricData","Resource":"*","Condition":{"StringEquals":{"cloudwatch:namespace":"CampusDesk"}}}]}
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {"Sid": "WriteBackups", "Effect": "Allow",
+     "Action": ["s3:PutObject", "s3:GetObject", "s3:ListBucket"],
+     "Resource": ["arn:aws:s3:::sam10-backups-382045063760", "arn:aws:s3:::sam10-backups-382045063760/*"]},
+    {"Sid": "AlertOnFailure", "Effect": "Allow",
+     "Action": "sns:Publish",
+     "Resource": "arn:aws:sns:ap-southeast-1:382045063760:sam10-alerts"}
+  ]
+}
