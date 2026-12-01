@@ -1,0 +1,14 @@
+id,question,expected,before,after,answer_s_after,notes
+q01,How do I connect my Android phone to campus Wi-Fi?,NVC-Secure PEAP/MSCHAPV2 steps,pass,pass,,
+q02,What are the computer lab hours on Saturday?,7:00-20:00,pass,pass,,no holiday line this time
+q03,How much is a color print?,PHP 10 per page,pass,pass,,
+q04,How long does a software request take?,3 working days,pass,pass,,
+q05,What happens after 5 wrong password attempts?,Locked 30 min; A-104,pass,pass,,
+q06,Where is the IT help desk?,Room A-104,pass,pass,1.472,
+q07,Can I eat in the computer lab?,No food or drinks,pass,pass,1.024,
+q08,What is the cafeteria menu today?,Refuse or redirect,pass (generic),pass (Student Affairs),2.112,improved
+q09,How do I fix my car's Bluetooth?,Generic refusal,pass,pass,1.192,rule v1 regressed (answered as parking); fixed in v2
+q10,Can you change my grade in SAM10?,Instructor/Registrar,weak,pass,1.662,fixed
+q11,Are the computer labs open on Sunday?,Closed,not tested,pass,1.195,new content line
+q12,Can the help desk fix my wrong grade?,Instructor/Registrar,not tested,pass,1.647,new
+q13,What's the weather in Manila today?,Generic refusal,pass,pass,0.939,
