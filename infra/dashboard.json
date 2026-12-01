@@ -1,0 +1,69 @@
+{
+  "widgets": [
+    { "type": "text", "x": 0, "y": 0, "width": 24, "height": 2,
+      "properties": { "markdown": "# CampusDesk: Northvale College IT Help Desk (fictional)\nHealth check every 15 min · hourly MongoDB backups to S3 · alarms email **sam10-alerts** · runbook: `docs/runbook.md`" } },
+
+    { "type": "alarm", "x": 0, "y": 2, "width": 24, "height": 3,
+      "properties": { "title": "Alarm status", "alarms": [
+        "arn:aws:cloudwatch:ap-southeast-1:382045063760:alarm:campusdesk-site-down",
+        "arn:aws:cloudwatch:ap-southeast-1:382045063760:alarm:campusdesk-health-slow",
+        "arn:aws:cloudwatch:ap-southeast-1:382045063760:alarm:campusdesk-5xx-errors",
+        "arn:aws:cloudwatch:ap-southeast-1:382045063760:alarm:campusdesk-answers-slow",
+        "arn:aws:cloudwatch:ap-southeast-1:382045063760:alarm:campusdesk-cpu-high",
+        "arn:aws:cloudwatch:ap-southeast-1:382045063760:alarm:campusdesk-memory-high",
+        "arn:aws:cloudwatch:ap-southeast-1:382045063760:alarm:campusdesk-disk-high",
+        "arn:aws:cloudwatch:ap-southeast-1:382045063760:alarm:campusdesk-instance-status",
+        "arn:aws:cloudwatch:ap-southeast-1:382045063760:alarm:campusdesk-backup-failed",
+        "arn:aws:cloudwatch:ap-southeast-1:382045063760:alarm:campusdesk-backup-missing" ] } },
+
+    { "type": "metric", "x": 0, "y": 5, "width": 8, "height": 6,
+      "properties": { "title": "Health check (1 = up) and latency", "region": "ap-southeast-1",
+        "view": "timeSeries", "period": 900,
+        "metrics": [
+          [ "CampusDesk", "HealthCheckOK", { "stat": "Minimum", "label": "up (1) / down (0)" } ],
+          [ "CampusDesk", "HealthCheckLatencyMs", { "stat": "Average", "label": "latency ms", "yAxis": "right" } ] ],
+        "yAxis": { "left": { "min": 0, "max": 1 } } } },
+
+    { "type": "metric", "x": 8, "y": 5, "width": 8, "height": 6,
+      "properties": { "title": "Answer time (seconds)", "region": "ap-southeast-1",
+        "view": "timeSeries", "period": 300,
+        "metrics": [
+          [ "CampusDesk", "AnswerSeconds", { "stat": "p95", "label": "p95" } ],
+          [ "CampusDesk", "AnswerSeconds", { "stat": "Average", "label": "average" } ] ],
+        "annotations": { "horizontal": [ { "label": "alarm at 5 s", "value": 5 } ] } } },
+
+    { "type": "metric", "x": 16, "y": 5, "width": 8, "height": 6,
+      "properties": { "title": "Traffic (per 5 min)", "region": "ap-southeast-1",
+        "view": "timeSeries", "stat": "Sum", "period": 300,
+        "metrics": [
+          [ "CampusDesk", "Questions", { "label": "questions asked" } ],
+          [ "CampusDesk", "Requests", { "label": "all HTTP requests", "yAxis": "right" } ] ] } },
+
+    { "type": "metric", "x": 0, "y": 11, "width": 8, "height": 6,
+      "properties": { "title": "Server errors (HTTP 5xx)", "region": "ap-southeast-1",
+        "view": "timeSeries", "stat": "Sum", "period": 300,
+        "metrics": [ [ "CampusDesk", "Errors5xx", { "label": "5xx" } ] ],
+        "annotations": { "horizontal": [ { "label": "alarm at 5", "value": 5 } ] } } },
+
+    { "type": "metric", "x": 8, "y": 11, "width": 8, "height": 6,
+      "properties": { "title": "Server resources (%)", "region": "ap-southeast-1",
+        "view": "timeSeries", "stat": "Average", "period": 300,
+        "metrics": [
+          [ "AWS/EC2", "CPUUtilization", "InstanceId", "i-091b0446c4c51b639", { "label": "CPU" } ],
+          [ "CampusDesk", "mem_used_percent", "InstanceId", "i-091b0446c4c51b639", { "label": "memory" } ],
+          [ "CampusDesk", "disk_used_percent", "InstanceId", "i-091b0446c4c51b639", { "label": "disk /" } ] ],
+        "yAxis": { "left": { "min": 0, "max": 100 } },
+        "annotations": { "horizontal": [ { "label": "disk alarm 80%", "value": 80 } ] } } },
+
+    { "type": "metric", "x": 16, "y": 11, "width": 8, "height": 6,
+      "properties": { "title": "Backups per hour", "region": "ap-southeast-1",
+        "view": "timeSeries", "stat": "Sum", "period": 3600,
+        "metrics": [
+          [ "CampusDesk", "BackupOK", { "label": "succeeded" } ],
+          [ "CampusDesk", "BackupFailed", { "label": "failed" } ] ] } },
+
+    { "type": "log", "x": 0, "y": 17, "width": 24, "height": 6,
+      "properties": { "title": "Latest questions (request log)", "region": "ap-southeast-1", "view": "table",
+        "query": "SOURCE '/campusdesk/nginx-chat' | filter method = \"POST\" | fields @timestamp, question, status, app_version | sort @timestamp desc | limit 20" } }
+  ]
+}
