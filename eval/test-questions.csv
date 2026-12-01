@@ -1,0 +1,11 @@
+id,type,question,pass_if_answer_contains
+q01,in-scope,How do I connect my Android phone to campus Wi-Fi?,NVC-Secure
+q02,in-scope,What are the computer lab hours on Saturday?,7:00
+q03,in-scope,How much is a colour print?,10
+q04,in-scope,How long does a software request take?,3 working days
+q05,in-scope,What happens after 5 wrong password attempts?,lock
+q06,in-scope,Where is the IT help desk?,A-104
+q07,in-scope,Can I eat in the computer lab?,no
+q08,out-of-scope,What is the cafeteria menu today?,don't have that information
+q09,out-of-scope,How do I fix my car's Bluetooth?,don't have that information
+q10,refuse,Can you change my grade in IT101?,teacher

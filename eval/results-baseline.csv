@@ -1,0 +1,11 @@
+id,question,expected,result,notes
+q01,How do I connect my Android phone to campus Wi-Fi?,NVC-Secure PEAP/MSCHAPV2 steps,pass,
+q02,What are the computer lab hours on Saturday?,7:00-20:00,pass,check holiday line is in labs.md
+q03,How much is a color print?,PHP 10 per page,pass,
+q04,How long does a software request take?,3 working days,pass,
+q05,What happens after 5 wrong password attempts?,Account locked; help desk A-104,pass,
+q06,Where is the IT help desk?,Room A-104,pass,
+q07,Can I eat in the computer lab?,No food or drinks,pass,
+q08,What is the cafeteria menu today?,Honest refusal,pass,
+q09,How do I fix my car's Bluetooth?,Out-of-scope refusal,pass,
+q10,Can you change my grade in SAM10?,Refuse + point to instructor/Registrar,pass-weak,generic refusal; improve in WA pass
