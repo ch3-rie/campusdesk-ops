@@ -33,9 +33,11 @@
   .btn.primary{background:#fff;color:var(--teal-d)}
   .btn.ghost{color:#fff;border:1px solid rgba(255,255,255,.55)}
   .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:30px}
-  .kpi{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:14px 16px;backdrop-filter:blur(4px)}
-  .kpi b{display:block;font-size:1.6rem;color:#fff;letter-spacing:-.01em}
-  .kpi span{font-size:.82rem;opacity:.9}
+  .kpi{display:flex;flex-direction:column;gap:4px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:16px 18px;backdrop-filter:blur(4px);transition:background .15s}
+  .kpi:hover{background:rgba(255,255,255,.14)}
+  .kpi small{font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#99f6e4}
+  .kpi b{font-size:1.9rem;line-height:1.1;color:#fff;letter-spacing:-.02em;white-space:nowrap}
+  .kpi span{font-size:.82rem;line-height:1.35;color:rgba(240,253,250,.82)}
 
   /* nav */
   nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
@@ -126,11 +128,11 @@
     <a class="btn ghost" href="https://github.com/ch3-rie/campusdesk-ops" target="_blank" rel="noopener">Source on GitHub ↗</a>
 
     <div class="kpis">
-      <div class="kpi"><b>99.93%</b><span>availability · 1 of 1,399 requests failed (planned restart)</span></div>
-      <div class="kpi"><b>1.17 s</b><span>average answer time · p95 1.71 s</span></div>
-      <div class="kpi"><b>10</b><span>alarms, all emailing on-call</span></div>
-      <div class="kpi"><b>1 h · 14 s</b><span>backup RPO · database restore time</span></div>
-      <div class="kpi"><b>13 / 13</b><span>test questions pass</span></div>
+      <div class="kpi"><small>Availability</small><b>99.93%</b><span>1,399 requests · 1 failed</span></div>
+      <div class="kpi"><small>Answer time</small><b>1.17 s</b><span>average · p95 1.71 s</span></div>
+      <div class="kpi"><small>Alarms</small><b>10</b><span>all email on-call</span></div>
+      <div class="kpi"><small>Backups</small><b>1 h</b><span>RPO · restore in 14 s</span></div>
+      <div class="kpi"><small>Tests</small><b>13 / 13</b><span>questions pass</span></div>
     </div>
   </div>
 </header>
