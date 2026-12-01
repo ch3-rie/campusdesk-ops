@@ -22,3 +22,4 @@ Northvale College has four computer labs, all in Building C:
 
 ## Booking a lab for a class or event
 Teachers can book a lab through the LMS "Room booking" page at least **2 working days** in advance.
+- Labs are **closed on Sundays**.

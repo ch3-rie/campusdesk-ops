@@ -14,3 +14,7 @@ Users should never type passwords, ID numbers, addresses or other personal detai
 ## When the assistant is unsure
 If the answer is not in its help-desk documents, CampusDesk says:
 "I don't have that information. Please visit the IT Help Desk (Room A-104) or email helpdesk@northvale.example."
+
+## Things the IT help desk does not handle
+- **Grades, enrolment, and transcripts** are handled by your course instructor and the Registrar's Office, not IT. The IT help desk cannot view or change grades.
+- **Cafeteria, parking, and campus events** are not IT services; ask the Student Affairs office.
