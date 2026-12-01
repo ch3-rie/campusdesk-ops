@@ -3,53 +3,137 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CampusDesk: SAM10 Final Project</title>
+<title>CampusDesk · SAM10 Final Project</title>
+<meta name="description" content="CampusDesk: a reskinned LibreChat IT help desk for a fictional college, deployed, monitored and operated on AWS.">
 <link rel="icon" href="img/favicon.png">
 <style>
-  :root { --teal:#0f766e; --teal-l:#ccfbf1; --amber:#f59e0b; --ink:#1f2937; --mute:#6b7280; --line:#e5e7eb; }
-  * { box-sizing:border-box; }
-  body { margin:0; font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:#f9fafb; }
-  header { background:var(--teal); color:#fff; padding:48px 20px 40px; }
-  header .wrap, main { max-width:980px; margin:0 auto; }
-  header h1 { margin:0 0 6px; font-size:2.2rem; }
-  header p { margin:4px 0; opacity:.92; }
-  header a.btn { display:inline-block; margin:14px 10px 0 0; padding:9px 16px; border-radius:8px; background:#fff; color:var(--teal); font-weight:600; text-decoration:none; }
-  header a.btn.alt { background:transparent; color:#fff; border:1px solid #fff; }
-  nav { position:sticky; top:0; background:#fff; border-bottom:1px solid var(--line); z-index:5; }
-  nav .wrap { max-width:980px; margin:0 auto; padding:8px 20px; display:flex; gap:16px; flex-wrap:wrap; font-size:.9rem; }
-  nav a { color:var(--teal); text-decoration:none; }
-  main { padding:8px 20px 60px; }
-  section { background:#fff; border:1px solid var(--line); border-radius:12px; padding:24px 26px; margin:22px 0; }
-  h2 { margin:0 0 12px; color:var(--teal); font-size:1.45rem; }
-  h3 { margin:20px 0 8px; font-size:1.08rem; }
-  table { width:100%; border-collapse:collapse; margin:10px 0; font-size:.93rem; }
-  th, td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
-  th { background:var(--teal-l); }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
-  figure { margin:10px 0; }
-  figure img { width:100%; border:1px solid var(--line); border-radius:8px; }
-  figcaption { font-size:.85rem; color:var(--mute); margin-top:4px; }
-  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:14px 0; }
-  .kpi { background:var(--teal-l); border-radius:10px; padding:12px 14px; }
-  .kpi b { display:block; font-size:1.5rem; color:var(--teal); }
-  .note { background:#fffbeb; border-left:4px solid var(--amber); padding:10px 14px; border-radius:6px; }
-  code { background:#f3f4f6; padding:1px 5px; border-radius:4px; font-size:.9em; }
-  .video { position:relative; padding-top:56.25%; border-radius:10px; overflow:hidden; background:#000; }
-  .video iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
-  footer { text-align:center; color:var(--mute); font-size:.85rem; padding:30px 20px; }
-  .arch { width:100%; height:auto; }
+  :root{
+    --teal:#0f766e; --teal-d:#134e4a; --teal-dd:#0b3b37; --teal-l:#ccfbf1; --teal-ll:#f0fdfa;
+    --amber:#f59e0b; --amber-l:#fef3c7; --red:#dc2626; --red-l:#fee2e2; --green:#15803d; --green-l:#dcfce7;
+    --ink:#0f172a; --body:#334155; --mute:#64748b; --line:#e2e8f0; --bg:#f8fafc; --card:#fff;
+    --r:14px; --shadow:0 1px 2px rgba(15,23,42,.04),0 6px 24px rgba(15,23,42,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
+  body{margin:0;font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--body);background:var(--bg)}
+  a{color:var(--teal)}
+  h1,h2,h3{color:var(--ink);line-height:1.25}
+  code{background:#f1f5f9;border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:.86em;color:var(--teal-d)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+  /* hero */
+  .hero{background:radial-gradient(1200px 500px at 85% -10%,rgba(245,158,11,.22),transparent 60%),linear-gradient(135deg,var(--teal) 0%,var(--teal-d) 60%,var(--teal-dd) 100%);color:#e6fffb;padding:56px 0 40px;position:relative;overflow:hidden}
+  .hero .brand{display:flex;align-items:center;gap:16px}
+  .hero h1{color:#fff;font-size:clamp(2.2rem,5vw,3.2rem);margin:0;letter-spacing:-.02em}
+  .hero .tag{display:inline-block;margin-top:6px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.14);padding:3px 10px;border-radius:999px}
+  .hero p.lead{font-size:1.15rem;max-width:760px;margin:18px 0 6px;color:#f0fdfa}
+  .hero p.by{opacity:.85;margin:0 0 22px;font-size:.95rem}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:600;text-decoration:none;margin:0 10px 10px 0;transition:transform .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+  .btn.primary{background:#fff;color:var(--teal-d)}
+  .btn.ghost{color:#fff;border:1px solid rgba(255,255,255,.55)}
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:30px}
+  .kpi{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:14px 16px;backdrop-filter:blur(4px)}
+  .kpi b{display:block;font-size:1.6rem;color:#fff;letter-spacing:-.01em}
+  .kpi span{font-size:.82rem;opacity:.9}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+  nav a{white-space:nowrap;text-decoration:none;color:var(--mute);font-size:.9rem;padding:6px 11px;border-radius:8px}
+  nav a:hover{background:var(--teal-ll);color:var(--teal)}
+  nav a.active{background:var(--teal);color:#fff}
+
+  /* sections */
+  main{padding:26px 0 40px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:30px 32px;margin:22px 0}
+  .shead{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+  .num{font:700 .8rem/1 ui-monospace,monospace;color:var(--teal);background:var(--teal-l);padding:5px 8px;border-radius:6px}
+  section h2{margin:0;font-size:1.55rem;letter-spacing:-.01em}
+  .sub{color:var(--mute);margin:4px 0 18px}
+  h3{font-size:1.05rem;margin:22px 0 8px}
+
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)}
+  .card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff}
+  .card h4{margin:0 0 6px;color:var(--ink);font-size:.98rem;display:flex;align-items:center;gap:8px}
+  .card p{margin:0;font-size:.93rem}
+  .ico{width:28px;height:28px;border-radius:8px;display:inline-grid;place-items:center;background:var(--teal-ll);color:var(--teal);font-size:15px;flex:none}
+
+  table{width:100%;border-collapse:separate;border-spacing:0;margin:10px 0;font-size:.93rem;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  th{background:var(--teal-ll);color:var(--teal-d);font-weight:600}
+  .pill{display:inline-block;font-size:.78rem;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
+  .ok{background:var(--green-l);color:var(--green)} .bad{background:var(--red-l);color:var(--red)} .warn{background:var(--amber-l);color:#92400e}
+
+  figure{margin:0}
+  figure img{width:100%;display:block;border:1px solid var(--line);border-radius:10px;cursor:zoom-in;transition:box-shadow .15s,transform .15s;background:#fff}
+  figure img:hover{box-shadow:0 8px 24px rgba(15,23,42,.14);transform:translateY(-1px)}
+  figcaption{font-size:.84rem;color:var(--mute);margin-top:6px}
+  .ba{position:relative}
+  .ba .lbl{display:inline-block;margin-bottom:6px;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:6px}
+  .lbl.b{background:var(--red-l);color:var(--red)} .lbl.a{background:var(--green-l);color:var(--green)}
+
+  .callout{border-left:4px solid var(--amber);background:#fffbeb;padding:12px 16px;border-radius:8px;margin:16px 0;font-size:.94rem}
+  .callout.teal{border-color:var(--teal);background:var(--teal-ll)}
+
+  .timeline{list-style:none;margin:10px 0;padding:0 0 0 18px;border-left:2px solid var(--teal-l)}
+  .timeline li{position:relative;padding:4px 0 10px 14px;font-size:.93rem}
+  .timeline li::before{content:"";position:absolute;left:-25px;top:10px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--teal)}
+  .timeline li.alert::before{border-color:var(--red)}
+  .timeline time{font:600 .82rem ui-monospace,monospace;color:var(--teal-d);margin-right:8px}
+
+  .video{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,var(--teal-d),var(--teal-dd))}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .video .soon{position:absolute;inset:0;display:grid;place-items:center;color:#ccfbf1;text-align:center;font-size:1rem}
+  .arch{width:100%;height:auto;margin:6px 0}
+
+  footer{color:var(--mute);font-size:.86rem;text-align:center;padding:30px 20px 50px}
+
+  /* lightbox */
+  #lb{position:fixed;inset:0;background:rgba(2,6,23,.86);display:none;align-items:center;justify-content:center;z-index:50;padding:24px;cursor:zoom-out}
+  #lb.on{display:flex}
+  #lb img{max-width:96vw;max-height:88vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  #lb p{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#e2e8f0;font-size:.9rem;margin:0}
+
+  @media (max-width:860px){
+    .kpis{grid-template-columns:repeat(2,1fr)} .g2,.g3{grid-template-columns:1fr}
+    section{padding:22px 18px}
+  }
 </style>
 </head>
 <body>
 
-<header><div class="wrap">
-  <h1>CampusDesk</h1>
-  <p>An IT help-desk assistant for <b>Northvale College</b> (a fictional school), built by reskinning LibreChat
-     and deploying, monitoring and operating it on AWS.</p>
-  <p>SAM10 Final Project · Sean Gabriel S. Santos · BSIT 4A, Angeles University Foundation · December 2026</p>
-  <a class="btn" href="https://d2t5r0bhxg6n04.cloudfront.net" target="_blank" rel="noopener">Open CampusDesk</a>
-  <a class="btn alt" href="https://github.com/ch3-rie/campusdesk-ops" target="_blank" rel="noopener">Source on GitHub</a>
-</div></header>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#fff" opacity=".96"/>
+        <path d="M17 24h30a4 4 0 0 1 4 4v13a4 4 0 0 1-4 4H30l-8 7v-7h-5a4 4 0 0 1-4-4V28a4 4 0 0 1 4-4z" fill="#0f766e"/>
+        <circle cx="25" cy="34.5" r="2.4" fill="#fff"/><circle cx="32" cy="34.5" r="2.4" fill="#fff"/><circle cx="39" cy="34.5" r="2.4" fill="#fff"/>
+        <path d="M32 9l15 6-15 6-15-6z" fill="#f59e0b"/><path d="M45 15v6" stroke="#f59e0b" stroke-width="2"/>
+      </svg>
+      <div>
+        <h1>CampusDesk</h1>
+        <span class="tag">SAM10 Final Project</span>
+      </div>
+    </div>
+    <p class="lead">An IT help-desk assistant for <b>Northvale College</b> (a fictional school). I reskinned LibreChat, then
+       deployed, monitored, secured and operated it on AWS.</p>
+    <p class="by">Sean Gabriel S. Santos · BSIT 4A · Angeles University Foundation · December 2026</p>
+    <a class="btn primary" href="https://d2t5r0bhxg6n04.cloudfront.net" target="_blank" rel="noopener">Open CampusDesk ↗</a>
+    <a class="btn ghost" href="https://github.com/ch3-rie/campusdesk-ops" target="_blank" rel="noopener">Source on GitHub ↗</a>
+
+    <div class="kpis">
+      <div class="kpi"><b>99.93%</b><span>availability · 1 of 1,399 requests failed (planned restart)</span></div>
+      <div class="kpi"><b>1.17 s</b><span>average answer time · p95 1.71 s</span></div>
+      <div class="kpi"><b>10</b><span>alarms, all emailing on-call</span></div>
+      <div class="kpi"><b>1 h · 14 s</b><span>backup RPO · database restore time</span></div>
+      <div class="kpi"><b>13 / 13</b><span>test questions pass</span></div>
+    </div>
+  </div>
+</header>
 
 <nav><div class="wrap">
   <a href="#video">Video</a><a href="#overview">Overview</a><a href="#monitoring">Monitoring</a>
@@ -58,199 +142,203 @@
   <a href="#privacy">Privacy &amp; terms</a><a href="#ai">AI use</a>
 </div></nav>
 
-<main>
+<main class="wrap">
 
 <section id="video">
-  <h2>Video walkthrough</h2>
+  <div class="shead"><span class="num">00</span><h2>Video walkthrough</h2></div>
+  <p class="sub">A 5–8 minute tour of the live system, the monitoring, a backup restore and the fault drill.</p>
   <div class="video">
-    <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="CampusDesk walkthrough" allowfullscreen></iframe>
+    <!-- Replace this whole <div class="soon">…</div> with:
+         <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID" title="CampusDesk walkthrough" allowfullscreen></iframe> -->
+    <div class="soon"><div><div style="font-size:2.4rem">▶</div>Video coming soon</div></div>
   </div>
 </section>
 
 <section id="overview">
-  <h2>Overview</h2>
-  <p>Students ask CampusDesk IT questions (Wi-Fi, accounts, labs, printing, the LMS, software). It answers
-     <b>only</b> from eight help-desk documents, which I wrote and which are invented. When the documents
-     don't cover a question, it says so and points to the help desk instead of guessing.</p>
-  <div class="kpis">
-    <div class="kpi"><b>99.93%</b>availability (1 of 1,399 requests failed, during a planned restart)</div>
-    <div class="kpi"><b>1.17 s</b>average answer time (p95 1.71 s)</div>
-    <div class="kpi"><b>10</b>alarms, all emailing on-call</div>
-    <div class="kpi"><b>1 h / 14 s</b>backup RPO / database restore time</div>
-    <div class="kpi"><b>13 / 13</b>test questions pass</div>
-  </div>
+  <div class="shead"><span class="num">01</span><h2>Overview</h2></div>
+  <p class="sub">What it does and how it's built.</p>
+  <p>Students ask CampusDesk IT questions about Wi-Fi, accounts, labs, printing, the LMS and software. It answers
+     <b>only</b> from eight help-desk documents, which are invented. If the documents don't cover something,
+     it says so and points to the help desk. For non-IT topics the documents list, such as grades or the cafeteria, it names the right office.</p>
 
   <h3>Architecture</h3>
-  <svg class="arch" viewBox="0 0 940 360" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="13">
-    <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#374151"/></marker></defs>
+  <svg class="arch" viewBox="0 0 950 360" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="13">
+    <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#475569"/></marker></defs>
+    <rect x="345" y="70" width="335" height="210" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-dasharray="5 4"/>
     <g fill="#fff" stroke="#0f766e" stroke-width="1.5">
-      <rect x="10" y="150" width="110" height="50" rx="8"/>
-      <rect x="170" y="150" width="130" height="50" rx="8"/>
-      <rect x="350" y="70" width="300" height="210" rx="10" stroke-dasharray="5 4"/>
-      <rect x="370" y="150" width="90" height="50" rx="8"/>
-      <rect x="490" y="105" width="140" height="40" rx="8"/>
-      <rect x="490" y="155" width="140" height="40" rx="8"/>
-      <rect x="490" y="205" width="140" height="40" rx="8"/>
-      <rect x="720" y="20" width="200" height="44" rx="8"/>
-      <rect x="720" y="80" width="200" height="44" rx="8"/>
-      <rect x="720" y="140" width="200" height="44" rx="8"/>
-      <rect x="720" y="200" width="200" height="44" rx="8"/>
-      <rect x="720" y="260" width="200" height="44" rx="8"/>
-      <rect x="170" y="280" width="130" height="50" rx="8"/>
+      <rect x="10" y="150" width="110" height="50" rx="10"/><rect x="165" y="150" width="140" height="50" rx="10"/>
+      <rect x="362" y="150" width="90" height="50" rx="10"/>
+      <rect x="482" y="105" width="180" height="40" rx="10"/><rect x="482" y="155" width="180" height="40" rx="10"/><rect x="482" y="205" width="180" height="40" rx="10"/>
+      <rect x="710" y="20" width="230" height="44" rx="10"/><rect x="710" y="80" width="230" height="44" rx="10"/><rect x="710" y="140" width="230" height="44" rx="10"/>
+      <rect x="710" y="200" width="230" height="44" rx="10"/><rect x="710" y="260" width="230" height="44" rx="10"/>
+      <rect x="155" y="280" width="160" height="50" rx="10"/>
     </g>
-    <g fill="#1f2937" text-anchor="middle">
+    <g fill="#0f172a" text-anchor="middle">
       <text x="65" y="180">Student</text>
-      <text x="235" y="172">CloudFront</text><text x="235" y="189" fill="#6b7280">HTTPS</text>
-      <text x="500" y="92" fill="#0f766e">EC2 · Amazon Linux 2023 (one instance)</text>
-      <text x="415" y="180">nginx</text>
-      <text x="560" y="130">LibreChat (CampusDesk)</text>
-      <text x="560" y="180">MongoDB</text>
-      <text x="560" y="230">CloudWatch agent</text>
-      <text x="820" y="47">Google Gemini API</text>
-      <text x="820" y="107">S3 content + Parameter Store</text>
-      <text x="820" y="167">S3 backups (hourly)</text>
-      <text x="820" y="227">CloudWatch: alarms, dashboard</text>
-      <text x="820" y="287">SNS → on-call email</text>
-      <text x="235" y="302">EventBridge →</text><text x="235" y="319">Lambda health check</text>
+      <text x="235" y="172">CloudFront</text><text x="235" y="189" fill="#64748b">HTTPS</text>
+      <text x="512" y="92" fill="#0f766e" font-weight="600">EC2 · Amazon Linux 2023</text>
+      <text x="407" y="180">nginx</text>
+      <text x="572" y="130">LibreChat (CampusDesk)</text><text x="572" y="180">MongoDB</text><text x="572" y="230">CloudWatch agent</text>
+      <text x="825" y="47">Google Gemini API</text><text x="825" y="107">S3 content + Parameter Store</text>
+      <text x="825" y="167">S3 backups (hourly)</text><text x="825" y="227">CloudWatch alarms + dashboard</text>
+      <text x="825" y="287">SNS → on-call email</text>
+      <text x="235" y="301">EventBridge →</text><text x="235" y="318">Lambda health check</text>
     </g>
-    <g stroke="#374151" stroke-width="1.3" fill="none" marker-end="url(#a)">
-      <path d="M120,175 H168"/><path d="M300,175 H368"/><path d="M460,175 L488,128"/>
-      <path d="M630,120 L718,45"/><path d="M630,120 L718,100"/><path d="M630,175 L718,162"/>
-      <path d="M630,225 H718"/><path d="M820,244 V258"/><path d="M235,280 V202"/>
+    <g stroke="#475569" stroke-width="1.3" fill="none" marker-end="url(#a)">
+      <path d="M120,175 H163"/><path d="M305,175 H360"/><path d="M452,175 L480,128"/>
+      <path d="M662,120 L708,45"/><path d="M662,122 L708,102"/><path d="M662,175 L708,162"/>
+      <path d="M662,225 H708"/><path d="M825,244 V258"/><path d="M235,280 V202"/>
     </g>
   </svg>
-  <p style="font-size:.88rem;color:#6b7280">The server only accepts traffic from CloudFront. There is no SSH; admin access is through
-     SSM Session Manager. Secrets come from Parameter Store at start-up, and the content comes from S3.</p>
-
-  <div class="grid">
-    <figure><img src="img/login.png" alt="CampusDesk login page"><figcaption>Reskin: logo, name, teal theme, footer, welcome text</figcaption></figure>
+  <div class="grid g3" style="margin:8px 0 18px">
+    <div class="card"><h4><span class="ico">🔒</span>Locked origin</h4><p>The server accepts traffic only from CloudFront. There is no SSH; admin access is through SSM Session Manager.</p></div>
+    <div class="card"><h4><span class="ico">⚙️</span>Config at start-up</h4><p><code>start.sh</code> pulls the content from S3 and the secrets from Parameter Store, then builds the prompt.</p></div>
+    <div class="card"><h4><span class="ico">🧩</span>Built on LibreChat</h4><p>v0.8.9 (MIT, Danny Avila), with the branding, theme, footer and a single enforced assistant changed.</p></div>
+  </div>
+  <div class="grid g2">
+    <figure><img src="img/login.png" alt="CampusDesk login page"><figcaption>Reskin: logo, name, teal theme; public sign-up removed</figcaption></figure>
     <figure><img src="img/chat.png" alt="CampusDesk answering a Wi-Fi question"><figcaption>An answer grounded in the Wi-Fi document, served over HTTPS</figcaption></figure>
   </div>
-  <p>Built on <a href="https://github.com/danny-avila/LibreChat">LibreChat</a> v0.8.9 (MIT licence, Danny Avila).
-     What I changed: branding assets, theme, welcome text, footer, a locked single assistant
-     (<code>modelSpecs</code>, enforced), and a system prompt built at start-up from the S3 documents by
-     <code>scripts/build-config.py</code>.</p>
 </section>
 
 <section id="monitoring">
-  <h2>Monitoring</h2>
+  <div class="shead"><span class="num">02</span><h2>Monitoring</h2></div>
+  <p class="sub">I measure what students feel (is it up, is it fast) and what breaks servers (disk, memory, backups).</p>
   <table>
     <tr><th>Signal</th><th>Source</th><th>Alarm</th></tr>
-    <tr><td>Site up, latency</td><td>Lambda health check every 15 min, from outside the server</td><td>site-down, health-slow</td></tr>
-    <tr><td>Requests, 5xx errors</td><td>nginx JSON log → CloudWatch Logs → metric filters</td><td>5xx-errors (≥5 in 5 min)</td></tr>
+    <tr><td>Site up · latency</td><td>Lambda health check every 15 min, from <i>outside</i> the server</td><td>site-down · health-slow</td></tr>
+    <tr><td>Requests · 5xx</td><td>nginx JSON log → CloudWatch Logs → metric filters</td><td>5xx-errors (≥5 in 5 min)</td></tr>
     <tr><td>Answer time</td><td>nginx chat log, stream duration (AnswerSeconds)</td><td>answers-slow (p95 &gt; 5 s)</td></tr>
-    <tr><td>CPU, memory, disk</td><td>EC2 + CloudWatch agent</td><td>cpu-high, memory-high, disk-high (&gt;80%)</td></tr>
+    <tr><td>CPU · memory · disk</td><td>EC2 + CloudWatch agent</td><td>cpu-high · memory-high · disk-high (&gt;80%)</td></tr>
     <tr><td>Instance health</td><td>EC2 status checks</td><td>instance-status</td></tr>
-    <tr><td>Backups</td><td>backup.log → metric filters</td><td>backup-failed, backup-missing (none in 2 h)</td></tr>
+    <tr><td>Backups</td><td>backup.log → metric filters</td><td>backup-failed · backup-missing (none in 2 h)</td></tr>
   </table>
-  <p>The request log records time, path, status, duration, app version and the question text. Login requests
-     are logged <b>without</b> their bodies, so passwords never reach the logs.</p>
-  <div class="grid">
-    <figure><img src="img/alarms-before.png" alt="No alarms before"><figcaption>Before: 0 alarms</figcaption></figure>
-    <figure><img src="img/alarms-after.png" alt="Ten alarms OK"><figcaption>After: 10 alarms, all OK</figcaption></figure>
+  <div class="callout teal">The request log records time, path, status, duration, app version and the question text.
+     Login requests are logged <b>without</b> their bodies, so passwords never reach the logs.</div>
+  <div class="grid g2">
+    <figure class="ba"><span class="lbl b">Before</span><img src="img/alarms-before.png" alt="No alarms"><figcaption>0 alarms</figcaption></figure>
+    <figure class="ba"><span class="lbl a">After</span><img src="img/alarms-after.png" alt="Ten alarms OK"><figcaption>10 alarms, all OK</figcaption></figure>
   </div>
-  <figure><img src="img/dashboard.png" alt="CloudWatch dashboard"><figcaption>CloudWatch dashboard "CampusDesk"</figcaption></figure>
-  <figure><img src="img/alert-email.png" alt="Alarm email"><figcaption>Alert delivery: the drill sent an ALARM email, then an OK email when the alarm cleared</figcaption></figure>
+  <h3>Dashboard</h3>
+  <figure><img src="img/dashboard.png" alt="CloudWatch dashboard"><figcaption>CloudWatch dashboard "CampusDesk": alarm status, health, answer time, traffic, errors, resources, backups</figcaption></figure>
+  <h3>Alert delivery</h3>
+  <figure><img src="img/alert-email.png" alt="Alarm emails"><figcaption>Drill: a forced ALARM email, then an automatic OK email when real data cleared the alarm</figcaption></figure>
 </section>
 
 <section id="backups">
-  <h2>Backups &amp; restore</h2>
-  <p>Every hour a systemd timer runs <code>backup.sh</code>, which streams a compressed <code>mongodump</code> straight to S3.
-     The server can write backups but <b>cannot delete them</b>. A failed run emails on-call, and a missing run trips an alarm.</p>
-  <table>
-    <tr><th>Recovery point objective (RPO)</th><td>1 hour</td></tr>
-    <tr><th>Restore test</th><td>126 documents restored, 0 failed, in 14 s into an isolated scratch database. Users, conversations and message counts matched live.</td></tr>
-    <tr><th>Recovery time (RTO)</th><td>Database: about 1 min. Whole server: an estimated 20–30 min (not yet timed).</td></tr>
-  </table>
-  <div class="grid">
-    <figure><img src="img/backups-before.png" alt="Empty backup bucket"><figcaption>Before: no backups</figcaption></figure>
-    <figure><img src="img/backups-after.png" alt="Backup files in S3"><figcaption>After: hourly backups in S3</figcaption></figure>
+  <div class="shead"><span class="num">03</span><h2>Backups &amp; restore</h2></div>
+  <p class="sub">The data is the one thing I can't rebuild, so it is copied every hour and the restore is tested.</p>
+  <div class="grid g3">
+    <div class="card"><h4><span class="ico">⏱</span>RPO · 1 hour</h4><p>A systemd timer streams a compressed <code>mongodump</code> to S3 every hour.</p></div>
+    <div class="card"><h4><span class="ico">♻️</span>Restore · 14 s</h4><p>126 documents restored, 0 failed, into an isolated scratch database. All counts matched live.</p></div>
+    <div class="card"><h4><span class="ico">🛡</span>Can't be wiped</h4><p>The server may write backups but has no delete permission. Failed or missing runs raise alarms.</p></div>
   </div>
-  <figure><img src="img/restore.png" alt="Restore test output"><figcaption>Restore test with counts compared to live</figcaption></figure>
+  <p style="font-size:.92rem;margin-top:14px">Recovery time (RTO): about 1 min for the database; an estimated 20–30 min to rebuild the whole server (not yet timed).</p>
+  <div class="grid g2">
+    <figure class="ba"><span class="lbl b">Before</span><img src="img/backups-before.png" alt="Empty bucket"><figcaption>No backups</figcaption></figure>
+    <figure class="ba"><span class="lbl a">After</span><img src="img/backups-after.png" alt="Backups in S3"><figcaption>Hourly backups in S3</figcaption></figure>
+  </div>
+  <h3>Restore test</h3>
+  <figure><img src="img/restore.png" alt="Restore output"><figcaption>Restored copy compared with live: users 1/1, conversations 2/2, messages 28/28</figcaption></figure>
 </section>
 
 <section id="security">
-  <h2>Security</h2>
-  <table>
-    <tr><th>Control</th><th>How</th></tr>
-    <tr><td>MFA, no shared admin</td><td>Root and IAM user <code>sean</code> both have MFA. <code>sean</code> has no standing permissions and works through the MFA-protected role <code>SAM10-Admin</code>.</td></tr>
-    <tr><td>No keys in code</td><td>No access keys anywhere. Secrets are in SSM Parameter Store (SecureString). <code>.env</code> is git-ignored. gitleaks found no leaks across 19 commits.</td></tr>
-    <tr><td>Audit</td><td>CloudTrail <code>sam10-trail</code>, multi-region.</td></tr>
-    <tr><td>Network</td><td>HTTPS through CloudFront. Port 80 is open only to the CloudFront origin-facing prefix list. No SSH. The app listens on 127.0.0.1 only.</td></tr>
-    <tr><td>App</td><td>Public sign-up is disabled. The Gemini key is restricted to the Gemini API and the server's IP.</td></tr>
-    <tr><td>Data</td><td>EBS and S3 are encrypted. S3 Block Public Access is on at the account level. IMDSv2 is required.</td></tr>
-  </table>
-  <p class="note"><b>Found and fixed during review:</b> account-level S3 Block Public Access was off;
-     <code>sean</code> had ReadOnlyAccess (which could read backups and secrets without the MFA role);
-     a leftover CloudTrail bucket existed. All three are fixed.
-     <b>Accepted gaps:</b> no GuardDuty (not available on the Free plan), no WAF (about $14/month), single instance.</p>
-  <div class="grid">
-    <figure><img src="img/sg.png" alt="Security group rule"><figcaption>Only CloudFront can reach the server</figcaption></figure>
-    <figure><img src="img/ip-blocked.png" alt="Direct IP times out"><figcaption>Direct access to the server's IP times out</figcaption></figure>
-    <figure><img src="img/gitleaks.png" alt="gitleaks no leaks"><figcaption>Secret scan of the full git history</figcaption></figure>
+  <div class="shead"><span class="num">04</span><h2>Security</h2></div>
+  <p class="sub">Layers: who can log in, what each identity can do, what's reachable, and what's encrypted.</p>
+  <div class="grid g3">
+    <div class="card"><h4><span class="ico">🔑</span>MFA, no shared admin</h4><p>Root and <code>sean</code> both use MFA. <code>sean</code> has no standing permissions and works through the MFA role <code>SAM10-Admin</code>.</p></div>
+    <div class="card"><h4><span class="ico">🚫</span>No keys in code</h4><p>No access keys anywhere. Secrets live in Parameter Store. gitleaks found no leaks across 19 commits.</p></div>
+    <div class="card"><h4><span class="ico">📜</span>Audit trail</h4><p>CloudTrail <code>sam10-trail</code>, multi-region, logs every API call.</p></div>
+    <div class="card"><h4><span class="ico">🌐</span>Network</h4><p>HTTPS through CloudFront. Port 80 is open only to CloudFront. No SSH. The app listens on 127.0.0.1.</p></div>
+    <div class="card"><h4><span class="ico">👤</span>App</h4><p>Public sign-up is disabled. The Gemini key is restricted to its API and the server's IP.</p></div>
+    <div class="card"><h4><span class="ico">🗄</span>Data</h4><p>EBS and S3 are encrypted. S3 Block Public Access is on account-wide. IMDSv2 is required.</p></div>
+  </div>
+  <div class="callout"><b>Found and fixed during review:</b> account-level S3 Block Public Access was off; <code>sean</code> had
+     ReadOnlyAccess, which could read backups and secrets without the MFA role; a leftover CloudTrail bucket existed.<br>
+     <b>Accepted gaps:</b> no GuardDuty (not on the Free plan), no WAF (about $14/month), single instance.</div>
+  <div class="grid g3">
+    <figure><img src="img/sg.png" alt="Security group"><figcaption>Only CloudFront can reach the server</figcaption></figure>
+    <figure><img src="img/ip-blocked.png" alt="Direct IP blocked"><figcaption>Direct access to the server's IP times out</figcaption></figure>
+    <figure><img src="img/gitleaks.png" alt="gitleaks"><figcaption>Secret scan of the full git history</figcaption></figure>
   </div>
 </section>
 
 <section id="automations">
-  <h2>Automations</h2>
+  <div class="shead"><span class="num">05</span><h2>Automations</h2></div>
+  <p class="sub">Both run on a schedule with nobody at the keyboard.</p>
   <table>
     <tr><th></th><th>Hourly backup</th><th>Health check</th></tr>
-    <tr><td>Runs on</td><td>EC2, systemd timer</td><td>AWS Lambda, EventBridge Scheduler every 15 min</td></tr>
-    <tr><td>Unattended runs proven</td><td>20:00 and 21:00 (and later), all <code>BACKUP OK</code></td><td>8 runs from 19:27 to 21:12, all <code>"ok": 1</code></td></tr>
-    <tr><td>Failure handling</td><td>SNS email + 2 alarms</td><td>site-down alarm (also fires if the checker stops reporting)</td></tr>
+    <tr><td>Runs on</td><td>EC2 · systemd timer</td><td>AWS Lambda · EventBridge Scheduler, every 15 min</td></tr>
+    <tr><td>Unattended runs</td><td><span class="pill ok">20:00 · 21:00 · later</span> all <code>BACKUP OK</code></td><td><span class="pill ok">8 runs 19:27–21:12</span> all <code>"ok": 1</code></td></tr>
+    <tr><td>On failure</td><td>SNS email + 2 alarms</td><td>site-down alarm (also fires if the checker goes silent)</td></tr>
   </table>
-  <div class="grid">
-    <figure><img src="img/backup-runs.png" alt="systemd backup runs"><figcaption>systemd started each backup, not a person</figcaption></figure>
-    <figure><img src="img/health-runs.png" alt="Scheduled health checks"><figcaption>Scheduled health-check runs</figcaption></figure>
+  <div class="grid g2">
+    <figure><img src="img/backup-runs.png" alt="systemd runs"><figcaption>systemd started each backup, not a person</figcaption></figure>
+    <figure><img src="img/health-runs.png" alt="Health check runs"><figcaption>Scheduled health-check runs in CloudWatch Logs</figcaption></figure>
   </div>
 </section>
 
 <section id="fault">
-  <h2>Fault: disk filled by a runaway log</h2>
-  <p><b>Root cause:</b> Docker's default log driver has no size limit, and every container showed <code>LogConfig map[]</code>.
-     A noisy container could fill the 30 GB disk, and at 100% MongoDB can no longer write.</p>
-  <p><b>Test:</b> I injected a 15 GB "runaway log", which took the disk to 91%. The disk alarm emailed on-call
-     <b>about 2 minutes later</b> without anyone watching. I followed the runbook (<code>du</code> → find → delete),
-     and the alarm returned to OK about 7 minutes after the fault started. There was no user impact.</p>
-  <p><b>Prevention:</b> Docker log caps (10 MB × 3 per container), logrotate for our own logs, and the alarm set at 80% so there is time to act.
-     <a href="https://github.com/ch3-rie/campusdesk-ops/blob/main/docs/runbook.md">Runbook</a> ·
-     <a href="https://github.com/ch3-rie/campusdesk-ops/blob/main/docs/incident-disk-full.md">Incident report</a></p>
-  <div class="grid">
-    <figure><img src="img/fault-before.png" alt="No log limits, disk 91%"><figcaption>Before: no log limits; disk at 91%</figcaption></figure>
+  <div class="shead"><span class="num">06</span><h2>Fault: disk filled by a runaway log</h2></div>
+  <p class="sub">I broke it on purpose to prove the monitoring and the runbook work.</p>
+  <div class="grid g2">
+    <div>
+      <h3 style="margin-top:0">Root cause</h3>
+      <p>Docker's default log driver has <b>no size limit</b> (every container showed <code>LogConfig map[]</code>).
+         A noisy container could fill the 30 GB disk, and at 100% MongoDB can't write.</p>
+      <h3>Prevention</h3>
+      <p>Docker log caps (10 MB × 3 per container), logrotate for our own logs, and the alarm set at 80% to leave time to act.</p>
+      <p><a href="https://github.com/ch3-rie/campusdesk-ops/blob/main/docs/runbook.md">Runbook</a> ·
+         <a href="https://github.com/ch3-rie/campusdesk-ops/blob/main/docs/incident-disk-full.md">Incident report</a></p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Timeline (1 Dec, PHT)</h3>
+      <ul class="timeline">
+        <li><time>21:22</time>Pre-check: disk 38%, no log limits</li>
+        <li class="alert"><time>21:23</time>15 GB runaway log injected, disk 91%</li>
+        <li><time>21:24</time><code>du</code> finds the culprit; file removed</li>
+        <li class="alert"><time>21:25</time>Disk alarm emails on-call <span class="pill warn">detect ≈ 2 min</span></li>
+        <li><time>21:30</time>Alarm back to OK <span class="pill ok">recover ≈ 7 min</span></li>
+        <li><time>21:34</time>Log caps applied, containers recreated</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid g3">
+    <figure class="ba"><span class="lbl b">Before</span><img src="img/fault-before.png" alt="No log limits"><figcaption>No log limits; disk at 91%</figcaption></figure>
     <figure><img src="img/disk-alarm.png" alt="Disk alarm email"><figcaption>Detection: the disk-high alarm email</figcaption></figure>
-    <figure><img src="img/fault-after.png" alt="Log caps applied"><figcaption>Prevention: every container capped</figcaption></figure>
+    <figure class="ba"><span class="lbl a">After</span><img src="img/fault-after.png" alt="Log caps applied"><figcaption>Every container capped</figcaption></figure>
   </div>
 </section>
 
 <section id="review">
-  <h2>Tests &amp; Well-Architected review</h2>
+  <div class="shead"><span class="num">07</span><h2>Tests &amp; Well-Architected review</h2></div>
+  <p class="sub">Measure, change, re-measure.</p>
   <table>
     <tr><th>Measure</th><th>Before</th><th>After</th></tr>
-    <tr><td>Test questions</td><td>9 pass, 1 weak (of 10)</td><td>13 / 13 pass</td></tr>
-    <tr><td>Answer time</td><td>avg 1.13 s, p95 1.34 s</td><td>avg 1.17 s, p95 1.71 s</td></tr>
-    <tr><td>Alarms / backups</td><td>0 / 0</td><td>10 / hourly + restore tested</td></tr>
+    <tr><td>Test questions</td><td><span class="pill warn">9 pass · 1 weak</span></td><td><span class="pill ok">13 / 13 pass</span></td></tr>
+    <tr><td>Answer time</td><td>avg 1.13 s · p95 1.34 s</td><td>avg 1.17 s · p95 1.71 s</td></tr>
+    <tr><td>Alarms · backups</td><td><span class="pill bad">0 · 0</span></td><td><span class="pill ok">10 · hourly + restore tested</span></td></tr>
     <tr><td>Availability</td><td>100% (610 req)</td><td>99.93% (1,399 req)</td></tr>
   </table>
-  <p><b>What the re-test caught:</b> my first prompt fix improved the grade and cafeteria answers but made the bot
-     answer "How do I fix my car's Bluetooth?" with "IT does not handle parking". I tightened the rule and
-     re-ran the tests, and everything passed. The lesson: re-run the whole test set after every prompt change.</p>
-  <div class="grid">
-    <figure><img src="img/regression.png" alt="Regression"><figcaption>Rule v1: regression caught by the test</figcaption></figure>
-    <figure><img src="img/fixed.png" alt="Fixed"><figcaption>Rule v2: fixed</figcaption></figure>
+  <div class="callout"><b>What the re-test caught:</b> my first prompt fix improved the grade and cafeteria answers but made the bot
+     answer "How do I fix my car's Bluetooth?" with "IT does not handle parking". I tightened the rule and re-ran the whole set,
+     and everything passed. <b>Lesson:</b> re-run every test after every prompt change.</div>
+  <div class="grid g2">
+    <figure class="ba"><span class="lbl b">Rule v1</span><img src="img/regression.png" alt="Regression"><figcaption>The regression the test caught</figcaption></figure>
+    <figure class="ba"><span class="lbl a">Rule v2</span><img src="img/fixed.png" alt="Fixed"><figcaption>Fixed: car question refused, grades redirected</figcaption></figure>
   </div>
-  <p>Full review across all six pillars:
-     <a href="https://github.com/ch3-rie/campusdesk-ops/blob/main/docs/wa-review.md">docs/wa-review.md</a>.</p>
+  <p>Full six-pillar review: <a href="https://github.com/ch3-rie/campusdesk-ops/blob/main/docs/wa-review.md">docs/wa-review.md</a></p>
 </section>
 
 <section id="cost">
-  <h2>Cost</h2>
-  <p>One EC2 instance (m7i-flex.large, 30 GB gp3), CloudFront, S3, Lambda, CloudWatch (10 alarms, 30-day log retention),
-     and Gemini on the free tier, all covered by AWS credits and tracked with a budget alert.
-     The biggest saving is to stop the instance when it isn't being demoed. The measured load also suggests a smaller instance would do.</p>
+  <div class="shead"><span class="num">08</span><h2>Cost</h2></div>
+  <p>One EC2 instance (m7i-flex.large, 30 GB gp3), CloudFront, S3, Lambda, CloudWatch (10 alarms, 14–30-day log retention)
+     and Gemini on the free tier, all covered by AWS credits and tracked with a budget alert. The biggest saving is to
+     <b>stop the instance when it isn't being demoed</b>. The measured load also suggests a smaller instance would do.</p>
 </section>
 
 <section id="privacy">
-  <h2>Privacy &amp; terms</h2>
+  <div class="shead"><span class="num">09</span><h2>Privacy &amp; terms</h2></div>
   <p>CampusDesk is a <b>student demo for a fictional college</b>. Don't enter real personal information.
      Chats are stored in MongoDB on the server and copied to encrypted, private S3 backups every hour.
      Questions are sent to the Google Gemini API to generate answers. Request logs keep question text for 30 days.
@@ -258,15 +346,35 @@
 </section>
 
 <section id="ai">
-  <h2>AI-use declaration</h2>
-  <p>I used <b>Claude (Anthropic)</b> as a guide throughout this project: for step-by-step instructions,
-     for drafting scripts, configuration and IAM policies, for troubleshooting errors, and for drafting the
-     documentation and this page. I ran every step myself in my own AWS account, checked each output,
-     made the design decisions, and edited the text. CampusDesk itself uses <b>Google Gemini</b>
-     (gemini-3.5-flash-lite) to answer questions. All help-desk content is invented.</p>
+  <div class="shead"><span class="num">10</span><h2>AI-use declaration</h2></div>
+  <p>I used <b>Claude (Anthropic)</b> as a <b>guide</b> during this project: to explain concepts, suggest the order of steps,
+     and help me troubleshoot when I got stuck. I carried out every step myself in my own AWS account and repository,
+     ran and checked every command and test, and made the design decisions.</p>
+  <p>CampusDesk itself uses <b>Google Gemini</b> (gemini-3.5-flash-lite) to answer questions. All help-desk content is fictional.</p>
 </section>
 
 </main>
-<footer>CampusDesk · SAM10 Final Project · Sean Gabriel S. Santos · Built on LibreChat (MIT)</footer>
+
+<footer>CampusDesk · SAM10 Final Project · Sean Gabriel S. Santos · Built on <a href="https://github.com/danny-avila/LibreChat">LibreChat</a> (MIT)</footer>
+
+<div id="lb" role="dialog" aria-label="Image preview"><img alt=""><p></p></div>
+
+<script>
+  // click any screenshot to enlarge
+  const lb=document.getElementById('lb'), li=lb.querySelector('img'), lp=lb.querySelector('p');
+  document.querySelectorAll('figure img').forEach(img=>img.addEventListener('click',()=>{
+    li.src=img.src; li.alt=img.alt; const c=img.closest('figure').querySelector('figcaption'); lp.textContent=c?c.textContent:'';
+    lb.classList.add('on');
+  }));
+  lb.addEventListener('click',()=>lb.classList.remove('on'));
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') lb.classList.remove('on'); });
+
+  // highlight the current section in the nav
+  const links=[...document.querySelectorAll('nav a')];
+  const obs=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){ links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id)); }
+  }),{rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('main section').forEach(s=>obs.observe(s));
+</script>
 </body>
 </html>
