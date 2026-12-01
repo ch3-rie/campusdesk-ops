@@ -3,18 +3,20 @@
 | | |
 |---|---|
 | Severity | SEV-3 (caught before user impact) |
-| Detection | Automatic, alarm campusdesk-disk-high emailed on-call |
-| Time to detect | HH:MM → HH:MM (X min) |
-| Time to recover | HH:MM → HH:MM (Y min) |
-| User impact | None; disk peaked at 90%, below the point where MongoDB fails |
+| Detection | Automatic: alarm campusdesk-disk-high emailed on-call |
+| Time to detect | 21:23:34 → 21:25:38 (about 2 min) |
+| Time to recover | 21:23:34 → 21:30:38 OK email (about 7 min; disk back to 38% by 21:28) |
+| User impact | None; disk peaked at 91%, below the point where MongoDB fails |
 
-## Timeline (PHT)
-- HH:MM Runaway log grows; disk 4x% → 90% (fault injected: 1 large file under /var/log)
-- HH:MM CloudWatch agent reports disk_used_percent > 80%; alarm → SNS → email
-- HH:MM On-call opens runbook #disk-full; `du` finds /var/log/fault-sim
-- HH:MM File removed; disk back to 4x%
-- HH:MM Alarm returns to OK (email)
-- HH:MM Prevention applied: Docker log caps + logrotate; containers recreated (~1 min planned downtime)
+## Timeline (PHT, 2026-12-01)
+- 21:22:48 Pre-check: disk 38%; Docker json-file driver, no daemon.json, all containers `LogConfig map[]` (no limit)
+- 21:23:34 Fault injected: 15 GB runaway log under /var/log; disk 91%
+- 21:24:34 Responder (already on console) runs `du`; finds /var/log/fault-sim (16 G)
+- 21:24:48 File deleted (XFS released space in the background; disk 38% by 21:28:29)
+- 21:25:38 Alarm fired independently: ALARM email (datapoint 90.0%)
+- 21:30:38 Alarm back to OK: OK email (datapoint 37.7%)
+- 21:33–21:35 Prevention applied: /etc/docker/daemon.json log caps + logrotate; containers recreated
+  (planned ~1 min downtime); all containers `max-file:3 max-size:10m`; /health 200
 
 ## Root cause
 Docker's default `json-file` log driver has **no size limit**. Containers on this server had
