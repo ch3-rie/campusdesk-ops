@@ -1,0 +1,7 @@
+[Unit]
+Description=CampusDesk MongoDB backup to S3
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/campusdesk-ops/scripts/backup.sh
