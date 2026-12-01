@@ -10,4 +10,6 @@ services:
       - ./branding/apple-touch-icon-180x180.png:/app/client/dist/assets/apple-touch-icon-180x180.png:ro
       - ./branding/icon-192x192.png:/app/client/dist/assets/icon-192x192.png:ro
       - ./branding/maskable-icon.png:/app/client/dist/assets/maskable-icon.png:ro
+    ports: !override
+      - "127.0.0.1:3080:3080"
       
